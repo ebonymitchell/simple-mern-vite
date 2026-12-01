@@ -3,51 +3,57 @@ import './App.css';
 
 import TasksList from './components/TaskList';
 
+// Configure the backend API URL
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 const App = () => {
-  const [tasks, setTasks] = useState([]);
-  const [newTaskTitle, setNewTaskTitle] = useState('');
+    const [tasks, setTasks] = useState([]);
+    const [newTaskTitle, setNewTaskTitle] = useState('');
 
-  const getTasks = useCallback(() => {
-    fetch('/api/tasks')
-      .then(res => res.json())
-      .then(setTasks);
-  });
+    // Retrieve tasks from the backend
+    const getTasks = useCallback(() => {
+        fetch(`${API_URL}/api/tasks`)
+            .then(res => res.json())
+            .then(setTasks);
+    }, []);
 
-  useEffect(() => {
-    getTasks();
-  }, []);
+    // Load tasks when the application mounts
+    useEffect(() => {
+        getTasks();
+    }, [getTasks]);
 
-  const clickAddTask = event => {
-    event.preventDefault();
+    // Create a new task
+    const clickAddTask = event => {
+        event.preventDefault();
 
-    fetch('/api/tasks/add', {
-      method: 'post',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title: newTaskTitle }),
-    }).then(() => {
-      setNewTaskTitle('');
-      getTasks();
-    });
-  };
+        fetch(`${API_URL}/api/tasks/add`, {
+            method: 'post',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title: newTaskTitle }),
+        }).then(() => {
+            setNewTaskTitle('');
+            getTasks();
+        });
+    };
 
-  return (
-    <div className="App">
-      <h1>My Tasks</h1>
+    return (
+        <div className="App">
+            <h1>My Tasks</h1>
 
-      <TasksList tasks={tasks} updateTasks={getTasks} />
+            <TasksList tasks={tasks} updateTasks={getTasks} />
 
-      <form onSubmit={clickAddTask}>
-        <input
-          type="text"
-          size="30"
-          placeholder="New Task"
-          value={newTaskTitle}
-          onChange={event => setNewTaskTitle(event.target.value)}
-        />
-        <input className="btn-primary" type="submit" value="Add" />
-      </form>
-    </div>
-  );
+            <form onSubmit={clickAddTask}>
+                <input
+                    type="text"
+                    size="30"
+                    placeholder="New Task"
+                    value={newTaskTitle}
+                    onChange={event => setNewTaskTitle(event.target.value)}
+                />
+                <input className="btn-primary" type="submit" value="Add" />
+            </form>
+        </div>
+    );
 };
 
 export default App;
