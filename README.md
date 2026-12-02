@@ -1,3 +1,60 @@
+# Lab 2: Full-Stack Deployment
+
+## Project Overview
+
+This project demonstrates the deployment and integration of a MERN task management application using Render and MongoDB Atlas. The frontend and backend are hosted as separate services and communicate through a REST API.
+
+## Live Deployments
+
+- **[Frontend — Render Static Site](https://simple-mern-frontend-dqm9.onrender.com)**
+- **[Backend — Render Web Service](https://simple-mern-backend-4344.onrender.com)**
+- **[Backend API — Tasks Endpoint](https://simple-mern-backend-4344.onrender.com/api/tasks)**
+
+## Technologies Used
+
+- MongoDB Atlas
+- Express.js
+- React
+- Node.js
+- Vite
+- Render
+
+## Deployment Configuration
+
+| Component | Hosting Platform |
+|---|---|
+| Frontend | Render Static Site |
+| Backend | Render Web Service |
+| Database | MongoDB Atlas |
+
+Environment variables were configured through the Render dashboard to establish database connectivity, configure API requests, and allow cross-origin communication between the frontend and backend.
+
+## CRUD Testing
+
+| Operation | Description | Status |
+|---|---|---|
+| Create | Add a new task | Passed |
+| Read | Retrieve existing tasks | Passed |
+| Update | Change task completion status | Passed |
+| Delete | Remove a task | Passed |
+| Persistence | Verify changes after refreshing | Passed |
+
+All CRUD operations were successfully tested in the deployed application.
+
+## Acknowledgments
+
+This deployment was completed as part of the Per Scholas AI-Native Software Development program.
+
+- [Original Simple MERN repository](https://github.com/jmsv/simple-mern)
+- [Simple MERN Vite starter repository](https://github.com/quinnpshannon/simple-mern-vite)
+
+
+---
+
+
+## Original Project Documentation
+
+
 <p align="center">
   <img src="https://user-images.githubusercontent.com/14852491/64910580-cc163700-d70f-11e9-99ec-8c49095a8c3b.png" />
   <br/>
